@@ -26,8 +26,8 @@
   "private": true,
   "type": "module",
   "engines": {
-    "npm": "~10.9.3",
-    "node": "~22.23.5"
+    "npm": "~11.21.3",
+    "node": "~26.14.0"
   },
   "scripts": {
     "start": "astro dev",
