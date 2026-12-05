@@ -1,0 +1,23 @@
+---
+import {getCollection} from 'astro:content';
+import Article from '@/components/ShortArticle.astro';
+import GlobalLayout from '@/layouts/Root.astro';
+import config from '@/site.config';
+
+const posts = (
+  await getCollection('articles', ({data}) => {
+    if (data.draft) return false;
+    return true;
+  })
+).sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf());
+---
+
+<GlobalLayout lang="uk" title={`Статті — ${config.title}`}>
+  <header>
+    <h1>{config.description}</h1>
+    <nav><a href="/">До головної сторінки</a></nav>
+  </header>
+  <main>
+    {posts.map(({id}) => <Article id={id} />)}
+  </main>
+</GlobalLayout>
