@@ -8,20 +8,16 @@ on:
         type: string
         description: "Environment to deploy to"
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     steps:
       - name: Checkout to "${{ github.ref }}".
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: ".nvmrc"
+          node-version-file: "package.json"
       - run: npm ci
       - run: npm run build
         env:
@@ -34,7 +30,7 @@ jobs:
           GISCUS_REPO: ${{ github.repository }}
           GOOGLE_ANALYTICS_ID: ${{ vars.GOOGLE_ANALYTICS_ID }}
           ORIGIN: ${{ vars.WEBSITE_ORIGIN }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           name: bundle
           path: dist

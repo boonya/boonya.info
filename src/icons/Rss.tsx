@@ -2,7 +2,6 @@ import type {JSX} from 'react';
 
 export default function RssIcon(props: JSX.IntrinsicElements['svg']) {
   return (
-    // biome-ignore lint/a11y/noSvgWithoutTitle: <This one is aria-hidden />
     <svg
       fill="#F86201"
       height="20"

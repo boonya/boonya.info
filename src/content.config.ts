@@ -1,5 +1,6 @@
-import {defineCollection, z} from 'astro:content';
+import {defineCollection} from 'astro:content';
 import {glob} from 'astro/loaders';
+import {z} from 'astro/zod';
 
 const HrefSchema = z
   .string()
@@ -13,12 +14,12 @@ const ArticleSchema = z.object({
   title: z
     .string()
     .trim()
-    .nonempty({message: 'Title is required.'})
-    .max(60, {message: 'Title must be 60 characters or less.'}),
+    .nonempty({error: 'Title is required.'})
+    .max(60, {error: 'Title must be 60 characters or less.'}),
   description: z
     .string()
-    .nonempty({message: 'Description is required.'})
-    .max(160, {message: 'Description must be 160 characters or less.'}),
+    .nonempty({error: 'Description is required.'})
+    .max(160, {error: 'Description must be 160 characters or less.'}),
   keywords: z.string().trim().array().optional(),
   author: z.string().trim().optional(),
   createdAt: z.date(),

@@ -14,7 +14,7 @@ const NODE_ENV =
     .optional()
     .parse(process.env.NODE_ENV) ?? 'production';
 const env = loadEnv(NODE_ENV, process.cwd(), '');
-const ORIGIN = z.string().url().parse(env.ORIGIN);
+const ORIGIN = z.url().parse(env.ORIGIN);
 const PORT =
   z.coerce.number().min(1024).max(65535).optional().parse(env.PORT) ?? 4321;
 
@@ -25,9 +25,23 @@ const PORT =
 export default defineConfig({
   site: ORIGIN,
   server: {port: PORT},
-  integrations: [react(), mdx(), sitemap()],
+  compressHTML: true,
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      serialize(item) {
+        const url = new URL(item.url);
+        // The sitemap receives route paths without the file-format suffix.
+        if (url.pathname !== '/' && !url.pathname.endsWith('.html')) {
+          url.pathname += '.html';
+          return {...item, url: url.href};
+        }
+        return item;
+      },
+    }),
+  ],
   vite: {
-    // @ts-expect-error // TODO: Figure it out later
     plugins: [tailwindcss()],
   },
   env: {
@@ -101,8 +115,4 @@ export default defineConfig({
     assets: '_assets',
     format: 'file',
   },
-  /**
-   * @link https://docs.astro.build/en/reference/configuration-reference/#trailingslash
-   */
-  trailingSlashes: 'never',
 });
