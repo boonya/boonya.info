@@ -6,7 +6,7 @@
     "verbatimModuleSyntax": true,
     "strictNullChecks": true,
     "paths": {
-      "/*": ["./*"],
+      "/package.json": ["./package.json"],
       "@/*": ["./src/*"]
     },
     "plugins": [
