@@ -1,0 +1,63 @@
+name: Release 🏷️
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      created: ${{ steps.release.outputs.created }}
+      ref: ${{ steps.release.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create release for package version
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er '.version | select(type == "string" and length > 0)' package.json)
+          tag="v${version}"
+          git check-ref-format "refs/tags/${tag}"
+
+          if git rev-parse --verify --quiet "refs/tags/${tag}^{commit}" >/dev/null; then
+            ref=$(git rev-parse "refs/tags/${tag}^{commit}")
+            if response=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" 2>&1); then
+              echo "Release ${tag} already exists."
+              exit 0
+            elif [[ "$response" != *"HTTP 404"* ]]; then
+              echo "$response" >&2
+              exit 1
+            fi
+            gh release create "$tag" --verify-tag --generate-notes
+          else
+            ref="$GITHUB_SHA"
+            gh release create "$tag" --target "$ref" --generate-notes
+          fi
+
+          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+    with:
+      ref: ${{ needs.release.outputs.ref }}

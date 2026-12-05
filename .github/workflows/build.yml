@@ -7,6 +7,9 @@ on:
       environment:
         type: string
         description: "Environment to deploy to"
+      ref:
+        type: string
+        description: "Commit to build"
 
 jobs:
   build:
@@ -16,15 +19,17 @@ jobs:
       name: ${{ inputs.environment }}
       deployment: false
     steps:
-      - name: Checkout to "${{ github.ref }}".
+      - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: "package.json"
       - run: npm ci
       - run: npm run build
         env:
-          BUILD: ${{ github.sha }}
+          BUILD: ${{ inputs.ref || github.sha }}
           ENVIRONMENT: ${{ inputs.environment }}
           FARO_COLLECTOR_URL: ${{ vars.FARO_COLLECTOR_URL }}
           GISCUS_CATEGORY_ID: ${{ vars.GISCUS_CATEGORY_ID }}
