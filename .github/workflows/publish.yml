@@ -2,22 +2,34 @@ name: Publish 🚀
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        description: "Environment to deploy to"
+        options:
+          - production
+        default: production
+        required: true
   workflow_call:
     inputs:
+      environment:
+        type: string
+        description: "Environment to deploy to"
+        default: production
       ref:
         type: string
         required: true
         description: "Commit to deploy"
 
 concurrency:
-  group: pages-production
+  group: pages-${{ inputs.environment }}
   cancel-in-progress: false
 
 jobs:
   build:
     uses: ./.github/workflows/build.yml
     with:
-      environment: production
+      environment: ${{ inputs.environment }}
       ref: ${{ inputs.ref || github.sha }}
 
   deploy:
@@ -29,7 +41,7 @@ jobs:
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     environment:
-      name: production
+      name: ${{ inputs.environment }}
       url: "https://boonya.info"
     steps:
       - name: Deploy to GitHub Pages

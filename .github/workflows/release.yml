@@ -16,15 +16,15 @@ jobs:
     permissions:
       contents: write
     outputs:
-      created: ${{ steps.release.outputs.created }}
-      ref: ${{ steps.release.outputs.ref }}
+      created: ${{ steps.prepare.outputs.needed }}
+      ref: ${{ steps.prepare.outputs.ref }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Create release for package version
-        id: release
+      - name: Check package version
+        id: prepare
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,14 +42,21 @@ jobs:
               echo "$response" >&2
               exit 1
             fi
-            gh release create "$tag" --verify-tag --generate-notes
           else
             ref="$GITHUB_SHA"
-            gh release create "$tag" --target "$ref" --generate-notes
           fi
 
-          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        if: steps.prepare.outputs.needed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.prepare.outputs.tag }}
+          target_commitish: ${{ steps.prepare.outputs.ref }}
+          generate_release_notes: true
 
   publish:
     needs: release

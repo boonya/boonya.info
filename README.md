@@ -14,7 +14,7 @@
 
 | Name                  | Required | Default      | Description                                      |
 | --------------------- | -------- | ------------ | ------------------------------------------------ |
-| `BUILD`               | `true`   | `vo value`   | `${{ github.sha }}`                              |
+| `BUILD`               | `true`   | `vo value`   | `${{ github.sha }}` (SHA запуску workflow)       |
 | `ENVIRONMENT`         | `true`   | `vo value`   | `${{ inputs.environment }}` testing              |
 | `FARO_COLLECTOR_URL`  | `false`  | `<no value>` | `${{ vars.FARO_COLLECTOR_URL }}`                 |
 | `GISCUS_CATEGORY_ID`  | `false`  | `<no value>` | `${{ vars.GISCUS_CATEGORY_ID }}`                 |
