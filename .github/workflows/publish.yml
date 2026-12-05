@@ -25,6 +25,7 @@ jobs:
       environment: ${{ inputs.environment || 'production' }}
 
   deploy:
+    name: Deploy 🚀
     needs: build
     runs-on: ubuntu-latest
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
