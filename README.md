@@ -2,11 +2,19 @@
 
 ## Усього потроху про інтернет та залізяччя
 
+### Реліз і деплой
+
+1. Зміни `version` у `package.json` і змерджи зміни в `main`.
+2. Workflow **Release** створить GitHub Release і тег `v<version>`, а потім збере й задеплоїть цей коміт у production. Якщо реліз уже існує, автоматичний деплой не запускається.
+3. Щоб повторити невдалий деплой, перезапусти невдалий workflow **Release**. Для ручного деплою поточного коміту `main` запусти **Publish** через `workflow_dispatch`.
+
+Якщо тег уже існує, але релізу немає, буде використано коміт наявного тега. Ручний деплой не створює реліз чи тег.
+
 ### Build time environment variables
 
 | Name                  | Required | Default      | Description                                      |
 | --------------------- | -------- | ------------ | ------------------------------------------------ |
-| `BUILD`               | `true`   | `vo value`   | `${{ github.sha }}`                              |
+| `BUILD`               | `true`   | `vo value`   | `${{ github.sha }}` (SHA запуску workflow)       |
 | `ENVIRONMENT`         | `true`   | `vo value`   | `${{ inputs.environment }}` testing              |
 | `FARO_COLLECTOR_URL`  | `false`  | `<no value>` | `${{ vars.FARO_COLLECTOR_URL }}`                 |
 | `GISCUS_CATEGORY_ID`  | `false`  | `<no value>` | `${{ vars.GISCUS_CATEGORY_ID }}`                 |
