@@ -1,6 +1,4 @@
 .obsidian
-public/rss.xml
-
 # build output
 dist/
 # generated types

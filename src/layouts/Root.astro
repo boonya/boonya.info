@@ -6,7 +6,7 @@ import '@fontsource/ubuntu-mono';
 import '@/global.css';
 
 // import {ClientRouter} from 'astro:transitions'; 👈 Giscus comment block does not work because of it
-// import RssIcon from '@/icons/Rss';
+import {Rss} from '@lucide/astro';
 import GoogleAnalytics from '@/components/GoogleAnalytics.astro';
 import GrafanaFaro from '@/components/GrafanaFaro.astro';
 import config from '@/site.config';
@@ -38,6 +38,7 @@ const author = Astro.props.author || config.author;
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content={author} />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={config.title} />
     <title>{title}</title>
     <!-- <ClientRouter /> -->
     <GoogleAnalytics />
@@ -49,9 +50,9 @@ const author = Astro.props.author || config.author;
       <div class="grow">
         <p>(c) {config.title} {new Date().getFullYear()}</p>
       </div>
-      <!-- <a href="/rss.xml" rel="noreferrer" target="_blank" title="RSS feed" aria-label="RSS feed">
-        <RssIcon />
-      </a> -->
+      <a href="/rss.xml" title="RSS-стрічка" aria-label="RSS-стрічка">
+        <Rss size={20} color="#F86201" aria-hidden="true" />
+      </a>
     </footer>
   </body>
 </html>
