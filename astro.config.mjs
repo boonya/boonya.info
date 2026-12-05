@@ -25,6 +25,7 @@ const PORT =
 export default defineConfig({
   site: ORIGIN,
   server: {port: PORT},
+  compressHTML: true,
   integrations: [
     react(),
     mdx(),
