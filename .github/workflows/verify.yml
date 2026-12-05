@@ -15,12 +15,14 @@ concurrency:
 jobs:
   check:
     uses: ./.github/workflows/check.yml
-    secrets: inherit
 
   types:
     uses: ./.github/workflows/types.yml
-    secrets: inherit
 
   testing:
     uses: ./.github/workflows/testing.yml
-    secrets: inherit
+
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      environment: production
