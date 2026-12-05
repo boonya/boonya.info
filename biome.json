@@ -13,9 +13,9 @@
     "includes": [
       ".github/**",
       "src/**",
+      "*.md",
       "*.json",
-      "!package-lock.json",
-      "*.md"
+      "!package-lock.json"
     ],
     "formatWithErrors": false,
     "indentStyle": "space",
@@ -33,9 +33,9 @@
     "includes": [
       ".github/**",
       "src/**",
+      "*.md",
       "*.json",
-      "!package-lock.json",
-      "*.md"
+      "!package-lock.json"
     ],
     "rules": {
       "preset": "recommended"
