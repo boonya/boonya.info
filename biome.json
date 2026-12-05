@@ -6,18 +6,20 @@
     "useIgnoreFile": false
   },
   "files": {
-    "includes": ["**", "!.astro", "!!dist"],
+    "includes": [
+      ".github/**",
+      "src/**",
+      "@types/**",
+      "*.md",
+      "*.json",
+      "!package-lock.json",
+      "*.config.mjs",
+      "*.d.ts"
+    ],
     "ignoreUnknown": false
   },
   "formatter": {
     "enabled": true,
-    "includes": [
-      ".github/**",
-      "src/**",
-      "*.md",
-      "*.json",
-      "!package-lock.json"
-    ],
     "formatWithErrors": false,
     "indentStyle": "space",
     "indentWidth": 2,
@@ -31,13 +33,6 @@
   },
   "linter": {
     "enabled": true,
-    "includes": [
-      ".github/**",
-      "src/**",
-      "*.md",
-      "*.json",
-      "!package-lock.json"
-    ],
     "rules": {
       "preset": "recommended"
     }
