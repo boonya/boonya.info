@@ -21,8 +21,3 @@ jobs:
 
   testing:
     uses: ./.github/workflows/testing.yml
-
-  build:
-    uses: ./.github/workflows/build.yml
-    with:
-      environment: production
