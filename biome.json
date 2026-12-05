@@ -6,6 +6,7 @@
     "useIgnoreFile": false
   },
   "files": {
+    "includes": ["**", "!.astro", "!!dist"],
     "ignoreUnknown": false
   },
   "formatter": {
