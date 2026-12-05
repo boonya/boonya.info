@@ -34,7 +34,7 @@ jobs:
           GISCUS_REPO: ${{ github.repository }}
           GOOGLE_ANALYTICS_ID: ${{ vars.GOOGLE_ANALYTICS_ID }}
           ORIGIN: ${{ vars.WEBSITE_ORIGIN }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           name: bundle
           path: dist
