@@ -1,5 +1,7 @@
 ---
+import {Image} from 'astro:assets';
 import GlobalLayout from '@/layouts/Root.astro';
+import portrait from '../assets/serhii-buinytskyi.jpg';
 ---
 
 <GlobalLayout
@@ -12,7 +14,14 @@ import GlobalLayout from '@/layouts/Root.astro';
   <main class="cv">
     <header class="cv-hero">
       <p class="cv-eyebrow">Senior Frontend Engineer / Tech Lead</p>
-      <h1>Serhii<br />Buinytskyi<span class="cv-dot">.</span></h1>
+      <div class="cv-hero-title">
+        <h1>Serhii<br />Buinytskyi</h1>
+        <Image
+          class="cv-portrait"
+          src={portrait}
+          alt="Serhii Buinytskyi"
+        />
+      </div>
       <p class="cv-intro">
         I lead frontend teams and build web applications with React and TypeScript. Over 15+ years in
         software development, I’ve launched products from scratch, modernized legacy systems in
@@ -66,10 +75,28 @@ import GlobalLayout from '@/layouts/Root.astro';
   }
 
   .cv h1 {
-    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    font-size: var(--cv-name-size);
     font-weight: 700;
     letter-spacing: -0.065em;
-    line-height: 0.98;
+    line-height: 1;
+  }
+  .cv-hero-title {
+    --cv-name-size: clamp(3.2rem, 9vw, 6.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cv-portrait {
+    --foreground: light-dark(#000, #fff);
+    width: calc(var(--cv-name-size) + var(--cv-name-size));
+    height: calc(var(--cv-name-size) + var(--cv-name-size));
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0px 0px 0px 1px var(--foreground);
+    object-fit: cover;
+    transform: scaleX(-1);
   }
 
   .cv-dot {
@@ -151,5 +178,16 @@ import GlobalLayout from '@/layouts/Root.astro';
       grid-template-columns: 13rem 1fr;
       gap: 2rem;
     }
+  }
+  @media (max-width: 35rem) {
+    .cv h1 {
+      --cv-name-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .cv-hero-title {
+      gap: 0.75rem;
+      --cv-name-size: clamp(2rem, 10vw, 3rem);
+    }
+
   }
 </style>
