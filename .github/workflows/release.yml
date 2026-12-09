@@ -10,8 +10,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-version:
+    name: Check package version release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release_exists: ${{ steps.check.outputs.release_exists }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check whether release exists
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er '.version | select(type == "string" and length > 0)' package.json)
+          tag="v${version}"
+          git check-ref-format "refs/tags/${tag}"
+
+          if response=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" 2>&1); then
+            echo "Release ${tag} already exists."
+            echo "release_exists=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$response" == *"HTTP 404"* ]]; then
+            echo "Release ${tag} does not exist."
+            echo "release_exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$response" >&2
+            exit 1
+          fi
+
   release:
     name: Create release
+    needs: check-version
+    if: needs.check-version.outputs.release_exists == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -35,13 +68,6 @@ jobs:
 
           if git rev-parse --verify --quiet "refs/tags/${tag}^{commit}" >/dev/null; then
             ref=$(git rev-parse "refs/tags/${tag}^{commit}")
-            if response=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" 2>&1); then
-              echo "Release ${tag} already exists."
-              exit 0
-            elif [[ "$response" != *"HTTP 404"* ]]; then
-              echo "$response" >&2
-              exit 1
-            fi
             gh release create "$tag" --verify-tag --generate-notes
           else
             ref="$GITHUB_SHA"
