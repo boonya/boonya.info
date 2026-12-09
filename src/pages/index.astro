@@ -1,27 +1,224 @@
 ---
-import {getCollection} from 'astro:content';
-import Article from '@/components/ShortArticle.astro';
+import {Image} from 'astro:assets';
+import {BriefcaseBusiness, CodeXml} from '@lucide/astro';
+import portrait from '@/assets/serhii-buinytskyi.jpg';
 import GlobalLayout from '@/layouts/Root.astro';
-import config from '@/site.config';
-
-const lang = 'uk';
-
-const posts = (
-  await getCollection('articles', ({data}) => {
-    // if (data.lang !== lang) return false;
-    if (data.draft) return false;
-    return true;
-  })
-).sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf());
-
-const description = config.description;
 ---
 
-<GlobalLayout lang={lang}>
-  <header>
-    <h1>{description}</h1>
-  </header>
-  <main>
-    {posts.map(({id}) => <Article id={id} />)}
+<GlobalLayout
+  lang="en"
+  title="Serhii Buinytskyi — Lead Software Engineer"
+  description="Lead Software Engineer with 15+ years of experience leading engineering teams, building full-stack web applications, and modernizing production systems."
+  keywords={['Lead Software Engineer', 'Technical Leadership', 'Full-Stack Web Development', 'Legacy Modernization']}
+  showRss={false}
+>
+  <main class="cv">
+    <header class="cv-hero">
+      <p class="cv-eyebrow">Lead Software Engineer</p>
+      <div class="cv-hero-title">
+        <h1>Serhii<br />Buinytskyi</h1>
+        <Image
+          class="cv-portrait"
+          src={portrait}
+          alt="Serhii Buinytskyi"
+        />
+      </div>
+      <p class="cv-intro">
+        I lead engineering teams and build full-stack web applications, with experience meeting strict
+        WCAG accessibility requirements. With 15+ years in software development, I’ve launched products
+        from scratch, modernized systems while they were still in use, and helped teams ship reliably
+        through automated testing and CI/CD.
+      </p>
+      <div class="cv-links">
+        <a href="https://www.linkedin.com/in/boonya/">
+          <BriefcaseBusiness size={16} aria-hidden="true" />
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/boonya">
+          <CodeXml size={16} aria-hidden="true" />
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="cv-section" aria-labelledby="achievements">
+      <h2 id="achievements">Selected achievements</h2>
+      <div class="cv-section-content">
+        <ul class="cv-achievements">
+          <li>Built a self-service vendor portal for an enterprise scheduling platform, replacing manual file intake by email.</li>
+          <li>Led a phased migration of a core dashboard from Rails MVC to React while the existing application stayed live.</li>
+          <li>Led a team of full-stack developers to plan, build, and launch a new version of a government information portal. The team migrated the existing database and digital assets and set up CI/CD pipelines.</li>
+          <li>Launched a career portal in eight months with a team of four.</li>
+          <li>Built a reusable UI component library with automated accessibility tests and introduced Storybook, enabling the frontend team to work independently of the backend.</li>
+        </ul>
+        <p class="cv-section-subtitle">A few examples from past projects.</p>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="skills">
+      <h2 id="skills">Core skills</h2>
+      <p class="cv-skills">Technical leadership · Full-stack web development · Legacy modernization · Automated testing · Web accessibility · CI/CD · Agent-assisted development</p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="technology-stack">
+      <h2 id="technology-stack">Technology stack</h2>
+      <div class="cv-section-content cv-skills">
+        <p>Python · TypeScript · React · Next.js · Node.js · PostgreSQL · Storybook</p>
+        <p>Coding agents: Claude Code · OpenCode · pi</p>
+      </div>
+    </section>
+    <p class="cv-availability"><span aria-hidden="true"></span> Available for remote or hybrid roles.</p>
   </main>
 </GlobalLayout>
+
+<style>
+  .cv {
+    width: min(100% - 3rem, 56rem);
+    padding-block: clamp(3rem, 9vw, 7rem) 2rem;
+    color: light-dark(#202c2b, #e5eeeb);
+  }
+
+  .cv-hero {
+    margin: 0 0 clamp(4rem, 8vw, 6rem);
+    text-align: left;
+  }
+
+  .cv-eyebrow {
+    margin-bottom: 1.5rem;
+    color: light-dark(#356f5d, #9bc9b7);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cv h1 {
+    font-size: var(--cv-name-size);
+    font-weight: 700;
+    letter-spacing: -0.065em;
+    line-height: 1;
+  }
+  .cv-hero-title {
+    --cv-name-size: clamp(3.2rem, 9vw, 6.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cv-portrait {
+    --foreground: light-dark(#000, #fff);
+    width: calc(var(--cv-name-size) + var(--cv-name-size));
+    height: calc(var(--cv-name-size) + var(--cv-name-size));
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0px 0px 0px 1px var(--foreground);
+    object-fit: cover;
+    transform: scaleX(-1);
+  }
+
+  .cv-dot {
+    color: light-dark(#43836e, #9bc9b7);
+  }
+
+  .cv-intro {
+    max-width: 39rem;
+    margin-top: 2rem;
+    color: light-dark(#465954, #bdccc6);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .cv-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: inherit;
+    text-underline-offset: 0.3em;
+  }
+
+  .cv-section {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2rem;
+    border-top: 1px solid light-dark(#cbd8d2, #40534d);
+  }
+
+  .cv-section h2 {
+    color: light-dark(#356f5d, #9bc9b7);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cv-section-content {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cv-achievements {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding-left: 1.1em;
+    line-height: 1.6;
+  }
+
+  .cv-achievements li::marker {
+    color: light-dark(#43836e, #9bc9b7);
+  }
+
+  .cv-section-subtitle {
+    font-style: italic;
+  }
+
+  .cv-skills {
+    line-height: 1.8;
+  }
+
+  .cv-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+  }
+
+  .cv-availability span {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    border-radius: 50%;
+    background: light-dark(#43836e, #9bc9b7);
+  }
+
+  @media (min-width: 48rem) {
+    .cv-section {
+      grid-template-columns: 13rem 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 35rem) {
+    .cv h1 {
+      --cv-name-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .cv-hero-title {
+      gap: 0.75rem;
+      --cv-name-size: clamp(2rem, 10vw, 3rem);
+    }
+
+  }
+</style>

@@ -17,9 +17,10 @@ interface Props {
   description?: string;
   keywords?: string[];
   author?: string;
+  showRss?: boolean;
 }
 
-const {lang} = Astro.props;
+const {lang, showRss = true} = Astro.props;
 const title = Astro.props.title || config.title;
 const description = Astro.props.description || config.description;
 const keywords = (Astro.props.keywords || config.keywords)
@@ -38,7 +39,7 @@ const author = Astro.props.author || config.author;
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content={author} />
-    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={config.title} />
+    {showRss && <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={config.title} />}
     <title>{title}</title>
     <!-- <ClientRouter /> -->
     <GoogleAnalytics />
@@ -50,9 +51,11 @@ const author = Astro.props.author || config.author;
       <div class="grow">
         <p>(c) {config.title} {new Date().getFullYear()}</p>
       </div>
-      <a href="/rss.xml" title="RSS-стрічка" aria-label="RSS-стрічка">
-        <Rss size={20} color="#F86201" aria-hidden="true" />
-      </a>
+      {showRss && (
+        <a href="/rss.xml" title="RSS-стрічка" aria-label="RSS-стрічка">
+          <Rss size={20} color="#F86201" aria-hidden="true" />
+        </a>
+      )}
     </footer>
   </body>
 </html>
